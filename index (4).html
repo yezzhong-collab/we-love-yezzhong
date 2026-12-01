@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d6ecff">
+<title>we love yezzhong · PIXEL CHRISTMAS 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #23436b;
+  --ink-soft: #5479a3;
+  --blue-main: #6da5db;
+  --blue-deep: #376599;
+  --blue-pale: #eef7ff;
+  --blue-card: rgba(255, 255, 255, 0.92);
+  --line: #b8d8f5;
+  --pixel-shadow: 4px 4px 0px rgba(42, 83, 130, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: 'DungGeunMo', 'Courier New', monospace;
+  background: linear-gradient(180deg, #cfe8ff 0%, #eaf5ff 50%, #d8ecff 100%);
+  overflow-x: hidden;
+  transition: background 0.4s ease;
+}
+
+.en-pixel {
+  font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 18px 64px;
+  position: relative;
+  z-index: 2;
+  animation: pageFadeIn 0.55s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header & Brand */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 3px solid var(--blue-main);
+  box-shadow: var(--pixel-shadow);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--blue-deep);
+  letter-spacing: 0.5px;
+}
+
+.brand-heart {
+  color: #6da5db;
+  display: inline-block;
+  animation: heartbeat 1.4s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+.year-tag {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.hero {
+  text-align: center;
+  margin: 14px 0 26px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--blue-main);
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(22px, 4.5vw, 38px);
+  line-height: 1.35;
+  margin: 6px 0 10px;
+  color: var(--blue-deep);
+  text-shadow: 3px 3px 0 #fff, -1px -1px 0 #fff;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Main Grid */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.card {
+  background: var(--blue-card);
+  border: 3px solid #fff;
+  outline: 2px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--pixel-shadow);
+  padding: 18px;
+  backdrop-filter: blur(8px);
+}
+
+/* Tree Stage */
+.tree-card {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(235, 246, 255, 0.94) 0%, rgba(255, 255, 255, 0.94) 100%);
+}
+
+.tree-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 4;
+}
+
+.tree-label {
+  font-size: 11px;
+  color: var(--blue-deep);
+  background: #e1f0ff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.undo-btn {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  transition: all 0.15s;
+}
+
+.undo-btn:hover {
+  background: var(--blue-pale);
+  color: var(--blue-deep);
+}
+
+/* Merry Christmas Banner on Decoration */
+.merry-banner {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  background: #376599;
+  color: #fff;
+  border: 3px solid #fff;
+  outline: 2px solid #6da5db;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(55, 101, 153, 0.3);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.merry-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.scene {
+  width: min(100%, 480px);
+  height: 510px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.scene:after {
+  content: "";
+  position: absolute;
+  bottom: 28px;
+  width: 280px;
+  height: 24px;
+  border-radius: 50%;
+  background: #bedcf7;
+  filter: blur(2px);
+}
+
+.tree {
+  position: relative;
+  width: 300px;
+  height: 430px;
+  z-index: 2;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+.tree-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--tree, #74a9dc);
+  transition: background 0.3s ease;
+  filter: drop-shadow(5px 5px 0 rgba(47, 91, 137, 0.14));
+}
+
+.layer1 { top: 44px; width: 130px; height: 116px; }
+.layer2 { top: 114px; width: 208px; height: 156px; }
+.layer3 { top: 206px; width: 288px; height: 175px; }
+
+.trunk {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 6px;
+  width: 46px;
+  height: 66px;
+  background: #9c7a5e;
+  border: 4px solid #735746;
+  box-shadow: inset 8px 0 #b59070;
+}
+
+.star-top {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 44px;
+  line-height: 1;
+  z-index: 4;
+  animation: starPulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes starPulse {
+  from { transform: translateX(-50%) scale(1); }
+  to { transform: translateX(-50%) scale(1.1); }
+}
+
+.pixel-snow-cap {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 176px;
+  height: 12px;
+  background: #f2f9ff;
+  clip-path: polygon(0 30%, 12% 30%, 12% 0, 30% 0, 30% 35%, 55% 35%, 55% 0, 77% 0, 77% 35%, 100% 35%, 100% 100%, 0 100%);
+  z-index: 3;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Twinkling Lights */
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.light {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: twinkle 1.6s infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.35; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+
+/* Ornaments */
+.ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.ornament {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(2px 2px 0 rgba(55, 101, 153, 0.35));
+  cursor: pointer;
+  user-select: none;
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.15s;
+}
+
+.ornament:hover {
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+.ornament.limited-glow {
+  filter: drop-shadow(0 0 8px #ffe47a) drop-shadow(2px 2px 0 #376599);
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(-25deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+/* Interactive Ground Gifts */
+.ground-gifts {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  z-index: 5;
+}
+
+.gift-box {
+  background: none;
+  border: none;
+  padding: 2px;
+  font-size: 36px;
+  position: relative;
+  filter: drop-shadow(2px 3px 0 rgba(55, 101, 153, 0.45));
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: giftWobble 3s infinite ease-in-out;
+}
+
+.gift-box:nth-child(2) { animation-delay: 1s; }
+.gift-box:nth-child(3) { animation-delay: 2s; }
+
+.gift-box:hover {
+  transform: translateY(-5px) scale(1.12);
+}
+
+.gift-box.opened {
+  animation: none;
+  transform: scale(1.08);
+}
+
+@keyframes giftWobble {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  90% { transform: rotate(-7deg); }
+  95% { transform: rotate(7deg); }
+}
+
+.scene-note {
+  position: absolute;
+  bottom: -2px;
+  font-size: 11px;
+  color: #6d92ba;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+/* Side Panel */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 13px;
+  margin: 0 0 12px;
+  color: var(--blue-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Selected Item & Placement Mode Bar */
+.selected-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #eaf5ff;
+  border: 2px solid #9ec5ec;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.selected-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue-deep);
+}
+
+.selected-emoji {
+  font-size: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-add-btn {
+  background: var(--blue-main);
+  color: #fff;
+  border: 2px solid var(--blue-deep);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12px;
+  box-shadow: 0 2px 0 var(--blue-deep);
+  white-space: nowrap;
+}
+
+.quick-add-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Category Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tab {
+  border: 2px solid var(--line);
+  background: #f4faff;
+  color: var(--ink-soft);
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  background: #e3f1ff;
+}
+
+.tab.active {
+  background: var(--blue-main);
+  color: #fff;
+  border-color: var(--blue-deep);
+  box-shadow: 2px 2px 0 var(--blue-deep);
+}
+
+.tab.limited-tab {
+  border-color: #9ec5ec;
+  background: linear-gradient(135deg, #eef7ff, #e3efff);
+  color: #2f5d91;
+  font-weight: bold;
+}
+
+.tab.limited-tab.active {
+  background: linear-gradient(135deg, #528bc7, #376599);
+  color: #fff5b8;
+}
+
+/* Items Grid */
+.items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.item {
+  border: 2px solid #cfe3f7;
+  background: #f8fcff;
+  border-radius: 8px;
+  min-height: 72px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ink);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.item .emoji {
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.item small {
+  font-size: 10px;
+  color: var(--ink-soft);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.item:hover {
+  background: #e1f0ff;
+  border-color: var(--blue-main);
+  transform: translateY(-2px);
+}
+
+.item.selected {
+  background: #d7ecff;
+  border-color: var(--blue-deep);
+  box-shadow: inset 0 0 0 1px var(--blue-deep), 2px 2px 0 var(--blue-main);
+}
+
+.item.selected small {
+  color: var(--blue-deep);
+  font-weight: bold;
+}
+
+.item:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.item.limited-item {
+  border-color: #96bfe8;
+  background: linear-gradient(180deg, #f3f9ff 0%, #e4f1ff 100%);
+}
+
+.item.limited-item.selected {
+  background: linear-gradient(180deg, #dceeff 0%, #c6e2ff 100%);
+  border-color: var(--blue-deep);
+}
+
+.item .badge-ltd {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 8px;
+  background: #376599;
+  color: #ffe885;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* Gacha Box inside Limited Tab */
+.gacha-panel {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #e6f3ff 0%, #f5faff 100%);
+  border: 2px dashed var(--blue-main);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.gacha-title {
+  font-size: 13px;
+  color: var(--blue-deep);
+  margin-bottom: 6px;
+}
+
+.gacha-desc {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.gacha-btn {
+  background: linear-gradient(180deg, #6da5db 0%, #487eb8 100%);
+  color: #fff;
+  border: 2px solid var(--blue-deep);
+  box-shadow: 0 4px 0 var(--blue-deep);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+}
+
+.gacha-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.gacha-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--blue-deep);
+}
+
+.gacha-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.gacha-btn.spinning .capsule-icon {
+  display: inline-block;
+  animation: spinCapsule 0.5s linear infinite;
+}
+
+@keyframes spinCapsule {
+  to { transform: rotate(360deg); }
+}
+
+/* Color & Controls */
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+input[type="color"] {
+  width: 48px;
+  height: 32px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  padding: 2px;
+  cursor: pointer;
+}
+
+select, input[type="text"], textarea {
+  border: 2px solid var(--line);
+  background: #f8fcff;
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+select:focus, input[type="text"]:focus, textarea:focus {
+  border-color: var(--blue-main);
+  background: #fff;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+/* Animated Pixel Buttons */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 12px 10px;
+  font-size: 13px;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+}
+
+.primary {
+  background: var(--blue-main);
+  color: #fff;
+  border-color: var(--blue-deep);
+  box-shadow: 0 4px 0 var(--blue-deep);
+}
+
+.primary:active {
+  box-shadow: 0 1px 0 var(--blue-deep);
+}
+
+.secondary {
+  background: #e4f2ff;
+  color: var(--blue-deep);
+  border-color: #9ec5ec;
+  box-shadow: 0 4px 0 #9ec5ec;
+}
+
+.secondary:active {
+  box-shadow: 0 1px 0 #9ec5ec;
+}
+
+.ghost {
+  background: #fff;
+  color: var(--ink-soft);
+  border-color: var(--line);
+  box-shadow: 0 3px 0 var(--line);
+}
+
+.ghost:active {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Messages */
+.msg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 185px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding-right: 2px;
+}
+
+.msg {
+  background: #f2f8ff;
+  border: 2px dashed #b4d4f2;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+  animation: pageFadeIn 0.3s ease;
+}
+
+.msg b {
+  display: block;
+  color: var(--blue-deep);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.empty {
+  font-size: 12px;
+  color: #82a2c4;
+  text-align: center;
+  padding: 14px 8px;
+}
+
+.footer {
+  text-align: center;
+  color: #6b8eb5;
+  font-size: 12px;
+  margin-top: 28px;
+  line-height: 1.8;
+}
+
+/* Smooth Transition Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 52, 84, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  width: min(420px, 100%);
+  background: #f8fcff;
+  border: 4px solid #fff;
+  outline: 3px solid var(--blue-main);
+  border-radius: 16px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(25, 58, 94, 0.35);
+  transform: scale(0.88) translateY(14px);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal.show .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.modal-badge {
+  display: inline-block;
+  background: #e1f0ff;
+  color: var(--blue-deep);
+  border: 1px solid var(--blue-main);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.modal-box h2 {
+  font-size: 20px;
+  color: var(--blue-deep);
+  margin: 6px 0 10px;
+  line-height: 1.4;
+}
+
+.modal-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+
+.big-star {
+  font-size: 54px;
+  display: inline-block;
+  animation: pop 0.75s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: rotate(-6deg) scale(1); }
+  to { transform: rotate(8deg) scale(1.15); }
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  animation: flash 0.85s ease-out forwards;
+}
+
+@keyframes flash {
+  0% { background: #fff; opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--blue-deep);
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 40;
+  pointer-events: none;
+  max-width: 92%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(35, 67, 107, 0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 820px) {
+  .page {
+    padding: 14px 12px 50px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .tree-card {
+    min-height: 515px;
+    padding: 14px;
+  }
+  .scene {
+    height: 435px;
+  }
+  .tree {
+    transform: scale(0.83);
+    transform-origin: center 38%;
+  }
+  .ground-gifts {
+    bottom: 18px;
+  }
+  .merry-banner {
+    top: 46px;
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tree {
+    transform: scale(0.75);
+    transform-origin: center 35%;
+  }
+  .scene {
+    height: 400px;
+  }
+  .tree-card {
+    min-height: 475px;
+  }
+  .brand-badge {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  .ground-gifts {
+    gap: 12px;
+    bottom: 20px;
+  }
+  .gift-box {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="top">
+    <div class="brand-badge">
+      <span class="brand-heart">🩵</span>
+      <span>we love yezzhong</span>
+    </div>
+    <div class="year-tag en-pixel">2026 WINTER</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow en-pixel">CLASSIC PASTEL PIXEL EDITION</div>
+    <h1 class="en-pixel">PIXEL CHRISTMAS</h1>
+    <div class="subtitle">친구, 연인, 가족과 함께 파스텔 블루 픽셀 트리를 꾸며보세요 ❄</div>
+  </section>
+
+  <main class="layout">
+    <!-- Left: Interactive Tree Stage -->
+    <section class="card tree-card">
+      <div class="tree-header">
+        <div class="tree-label en-pixel">✦ YEZZHONG TREE</div>
+        <button type="button" class="undo-btn" id="undoBtn" title="마지막 장식 지우기">↩ 되돌리기</button>
+      </div>
+
+      <div class="merry-banner en-pixel" id="merryBanner" role="status">✨ MERRY CHRISTMAS! ✨</div>
+
+      <div class="scene" id="scene">
+        <div class="tree" id="tree" title="트리를 클릭하면 선택한 장식을 원하는 위치에 달 수 있어요">
+          <div class="star-top" id="topStar">★</div>
+          <div class="tree-layer layer1"></div>
+          <div class="tree-layer layer2"></div>
+          <div class="tree-layer layer3"></div>
+          <div class="pixel-snow-cap"></div>
+          <div class="lights" id="lights"></div>
+          <div class="ornaments" id="ornaments"></div>
+          <div class="trunk"></div>
+        </div>
+
+        <div class="ground-gifts" id="groundGifts">
+          <button type="button" class="gift-box" data-gift="0" aria-label="첫 번째 선물상자 열기">🎁</button>
+          <button type="button" class="gift-box" data-gift="1" aria-label="두 번째 선물상자 열기">🎀</button>
+          <button type="button" class="gift-box" data-gift="2" aria-label="세 번째 선물상자 열기">📦</button>
+        </div>
+        <div class="scene-note">트리를 직접 클릭해 원하는 위치에 장식을 달아보세요! · we love yezzhong</div>
+      </div>
+    </section>
+
+    <!-- Right: Controls -->
+    <aside class="side">
+      <section class="card">
+        <h3 class="section-title">
+          <span class="en-pixel">01 / DECORATE</span>
+          <span style="font-size:11px;color:#6da5db;" id="decoCount">장식 0 / 40개</span>
+        </h3>
+
+        <!-- 현재 선택된 장식 표시 및 자동 추가 버튼 -->
+        <div class="selected-bar">
+          <div class="selected-info">
+            <span class="selected-emoji" id="selectedEmoji">★</span>
+            <div>
+              <div style="font-weight:bold;" id="selectedName">픽셀 별</div>
+              <div style="font-size:11px;color:#5479a3;">트리 클릭 또는 버튼으로 추가</div>
+            </div>
+          </div>
+          <button type="button" class="quick-add-btn" id="quickAddBtn">+ 트리에 달기</button>
+        </div>
+
+        <div class="tabs" id="tabs">
+          <button type="button" class="tab active" data-cat="all">전체</button>
+          <button type="button" class="tab" data-cat="ornament">오너먼트</button>
+          <button type="button" class="tab" data-cat="cute">큐트</button>
+          <button type="button" class="tab limited-tab" data-cat="limited">✨ 리미티드 뽑기</button>
+        </div>
+        <div class="items" id="items"></div>
+        <div class="control-row" style="margin-bottom:0;font-size:12px;color:#6b8eb5;">
+          <span>달린 장식을 클릭하면 개별 삭제할 수 있어요</span>
+          <span>❄</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title en-pixel">02 / PASTEL PALETTE</h3>
+        <div class="control-row">
+          <label for="treePreset">파스텔 블루 테마</label>
+          <select id="treePreset">
+            <option value="#74a9dc">소다 파스텔 블루 (기본)</option>
+            <option value="#9bc9ee">베이비 스카이 블루</option>
+            <option value="#5b8ec4">클래식 윈터 블루</option>
+            <option value="#8eb5d4">미스티 포그 블루</option>
+            <option value="#88b8c9">아이스 민트 블루</option>
+            <option value="custom" disabled hidden>사용자 지정 색상</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="treeColor">트리 색상 직접 선택</label>
+          <input id="treeColor" type="color" value="#74a9dc">
+        </div>
+        <div class="control-row">
+          <label for="lightColor">반짝이 조명 색상</label>
+          <input id="lightColor" type="color" value="#fff2a6">
+        </div>
+        <div class="control-row">
+          <label for="starColor">꼭대기 별 색상</label>
+          <input id="starColor" type="color" value="#ffe285">
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title en-pixel">03 / MESSAGE CARD</h3>
+        <p style="font-size:12px;color:#6b8eb5;margin:0 0 10px;line-height:1.5;">
+          소중한 친구, 연인, 가족에게 따뜻한 연말 편지를 남겨주세요.
+        </p>
+        <input id="nickname" type="text" maxlength="16" placeholder="보내는 사람 (예: 예쫑 러버)">
+        <textarea id="message" maxlength="180" placeholder="2026년 함께해서 행복했어! 메리 크리스마스 🩵"></textarea>
+        <div class="actions">
+          <button type="button" class="btn primary full" id="sendMessage">편지 남기기 💌</button>
+        </div>
+        <div class="msg-list" id="messages">
+          <div class="empty">아직 도착한 편지가 없어요. 첫 번째 편지를 남겨보세요!</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="section-title en-pixel">04 / SHARE & SAVE</h3>
+        <div class="actions">
+          <button type="button" class="btn primary" id="finish">트리 완성하기 ✨</button>
+          <button type="button" class="btn secondary" id="share">친구에게 공유 ↗</button>
+          <button type="button" class="btn ghost" id="reset">처음부터 다시</button>
+          <button type="button" class="btn ghost" id="export">데이터 저장</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    ❄ SNOW IS FALLING, WISHES ARE GROWING ❄<br>
+    <strong>we love yezzhong</strong> · PIXEL CHRISTMAS 2026
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-badge" id="modalBadge">we love yezzhong</div>
+    <div class="big-star" id="modalIcon">🌟</div>
+    <h2 id="modalTitle">MERRY CHRISTMAS!</h2>
+    <p id="modalText">당신의 따뜻한 마음으로 트리가 완성됐어요.</p>
+    <button type="button" class="btn primary full" id="closeModal">확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const MAX_DECORATIONS = 40;
+  const HEX_COLOR_REGEX = /^#[0-9A-Fa-f]{6}$/;
+
+  function encodeState(obj) {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  }
+
+  function decodeState(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    const json = new TextDecoder().decode(bytes);
+    return JSON.parse(json);
+  }
+
+  function sanitizeHex(val, fallback) {
+    return typeof val === "string" && HEX_COLOR_REGEX.test(val) ? val : fallback;
+  }
+
+  const baseCatalog = [
+    { id: "base_star", e: "★", n: "픽셀 별", c: "ornament" },
+    { id: "base_ball", e: "🔵", n: "블루 볼", c: "ornament" },
+    { id: "base_snow", e: "❄️", n: "눈꽃 결정", c: "ornament" },
+    { id: "base_bell", e: "🔔", n: "황금 종", c: "ornament" },
+    { id: "base_gem", e: "💎", n: "아이스 젬", c: "ornament" },
+    { id: "base_bubble", e: "🫧", n: "스노우 버블", c: "ornament" },
+    { id: "base_ribbon", e: "🎀", n: "파스텔 리본", c: "cute" },
+    { id: "base_heart", e: "🩵", n: "블루 하트", c: "cute" },
+    { id: "base_bear", e: "🧸", n: "겨울 곰돌이", c: "cute" },
+    { id: "base_sock", e: "🧦", n: "크리스마스 양말", c: "cute" },
+    { id: "base_candy", e: "🍬", n: "캔디 케인", c: "cute" },
+    { id: "base_snowman", e: "⛄", n: "미니 눈사람", c: "cute" }
+  ];
+
+  const limitedPool = [
+    { id: "ltd_crown", e: "👑", n: "로열 스노우 크라운", desc: "단 1% 감성의 파스텔 겨울 왕관!" },
+    { id: "ltd_angel", e: "🪽", n: "엔젤 윙", desc: "포근한 겨울 천사의 날개 장식!" },
+    { id: "ltd_crystal", e: "🔮", n: "미스틱 스노우볼", desc: "신비로운 파란 빛을 품은 수정구!" },
+    { id: "ltd_unicorn", e: "🦄", n: "윈터 유니콘", desc: "행운을 가져다주는 환상의 유니콘!" },
+    { id: "ltd_cake", e: "🎂", n: "홀리데이 케이크", desc: "we love yezzhong 스페셜 파티 케이크!" },
+    { id: "ltd_comet", e: "🌠", n: "별똥별 소원", desc: "모든 소원을 이루어주는 밤하늘 별똥별!" }
+  ];
+
+  const giftSurprises = [
+    { icon: "🧸", title: "포근한 행운 선물!", text: "2026년 연말, 당신 곁에 항상 따뜻한 사람들과 행복한 웃음이 가득할 거예요! (we love yezzhong)" },
+    { icon: "🩵", title: "스페셜 하트 도착!", text: "올 한 해도 정말 수고 많았어요. 다가오는 새해에는 바라는 모든 일이 눈처럼 소복이 이루어지길!" },
+    { icon: "🎟️", title: "행복 충전 쿠폰!", text: "오늘 하루 맛있는 거 먹고 푹 쉬기 권리 획득! 소중한 사람에게도 이 트리를 공유해 보세요." }
+  ];
+
+  const defaultState = () => ({
+    tree: "#74a9dc",
+    light: "#fff2a6",
+    star: "#ffe285",
+    decorations: [],
+    unlockedLimited: ["ltd_crown"],
+    messages: []
+  });
+
+  let state = defaultState();
+
+  const positions = [
+    [50, 22], [35, 31], [65, 31], [28, 43], [50, 41], [72, 43],
+    [22, 55], [40, 53], [60, 53], [78, 55], [18, 68], [34, 66],
+    [50, 65], [66, 66], [82, 68], [24, 79], [42, 78], [58, 78],
+    [76, 79], [32, 37], [68, 37], [46, 48], [54, 59], [30, 73]
+  ];
+
+  let activeCategory = "all";
+  let selectedItem = { ...baseCatalog[0], ltd: false };
+  let bannerTimer = null;
+  let isDrawingGacha = false;
+
+  function selectOrnament(item, isLimited = false) {
+    selectedItem = { ...item, ltd: isLimited };
+    $("selectedEmoji").textContent = item.e;
+    $("selectedName").textContent = isLimited ? `[한정] ${item.n}` : item.n;
+    renderItems();
+  }
+
+  function triggerMerryBanner() {
+    const banner = $("merryBanner");
+    banner.classList.remove("show");
+    void banner.offsetWidth;
+    banner.classList.add("show");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => {
+      banner.classList.remove("show");
+    }, 2200);
+  }
+
+  function renderItems() {
+    const container = $("items");
+    container.innerHTML = "";
+
+    if (activeCategory === "limited") {
+      const gachaDiv = document.createElement("div");
+      gachaDiv.className = "gacha-panel";
+      gachaDiv.innerHTML = `
+        <div class="gacha-title">✨ we love yezzhong 한정판 캡슐 뽑기 ✨</div>
+        <div class="gacha-desc">리미티드 에디션 특별 장식을 뽑아 트리를 반짝이게 꾸며보세요!<br>(보유 중: ${state.unlockedLimited.length} / ${limitedPool.length}종)</div>
+        <button type="button" class="gacha-btn" id="drawGachaBtn">
+          <span class="capsule-icon">🔮</span>
+          <span>한정판 장식 뽑기!</span>
+        </button>
+      `;
+      container.appendChild(gachaDiv);
+
+      $("drawGachaBtn").addEventListener("click", handleGachaDraw);
+
+      limitedPool.forEach(item => {
+        const isUnlocked = state.unlockedLimited.includes(item.id);
+        const isSelected = selectedItem.id === item.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item limited-item" + (isSelected ? " selected" : "");
+        if (isUnlocked) {
+          btn.innerHTML = `
+            <span class="badge-ltd">LTD</span>
+            <span class="emoji">${item.e}</span>
+            <small>${item.n}</small>
+          `;
+          btn.addEventListener("click", () => {
+            selectOrnament(item, true);
+            addDecoration(item, true);
+          });
+        } else {
+          btn.style.opacity = "0.55";
+          btn.innerHTML = `
+            <span class="badge-ltd">LOCK</span>
+            <span class="emoji">❔</span>
+            <small>미획득</small>
+          `;
+          btn.addEventListener("click", () => toast("위 버튼을 눌러 한정판 장식을 뽑아보세요!"));
+        }
+        container.appendChild(btn);
+      });
+      return;
+    }
+
+    const filtered = baseCatalog.filter(x => activeCategory === "all" || x.c === activeCategory);
+    filtered.forEach(item => {
+      const isSelected = selectedItem.id === item.id;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "item" + (isSelected ? " selected" : "");
+      b.innerHTML = `<span class="emoji">${item.e}</span><small>${item.n}</small>`;
+      b.addEventListener("click", () => {
+        selectOrnament(item, false);
+        addDecoration(item, false);
+      });
+      container.appendChild(b);
+    });
+
+    if (activeCategory === "all") {
+      limitedPool.filter(x => state.unlockedLimited.includes(x.id)).forEach(item => {
+        const isSelected = selectedItem.id === item.id;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "item limited-item" + (isSelected ? " selected" : "");
+        b.innerHTML = `<span class="badge-ltd">LTD</span><span class="emoji">${item.e}</span><small>${item.n}</small>`;
+        b.addEventListener("click", () => {
+          selectOrnament(item, true);
+          addDecoration(item, true);
+        });
+        container.appendChild(b);
+      });
+    }
+  }
+
+  function handleGachaDraw() {
+    if (isDrawingGacha) return;
+    const btn = $("drawGachaBtn");
+    if (!btn) return;
+
+    isDrawingGacha = true;
+    btn.disabled = true;
+    btn.classList.add("spinning");
+
+    setTimeout(() => {
+      isDrawingGacha = false;
+      const locked = limitedPool.filter(x => !state.unlockedLimited.includes(x.id));
+      const poolToPick = locked.length > 0 ? locked : limitedPool;
+      const picked = poolToPick[Math.floor(Math.random() * poolToPick.length)];
+
+      const isNew = !state.unlockedLimited.includes(picked.id);
+      if (isNew) {
+        state.unlockedLimited.push(picked.id);
+      }
+
+      selectOrnament(picked, true);
+      const added = addDecoration(picked, true);
+      if (activeCategory === "limited") {
+        renderItems();
+      }
+      save();
+
+      const extraMsg = added
+        ? `트리에 [${picked.n}] 장식이 자동으로 달렸어요!`
+        : `보관함에 [${picked.n}] 장식이 추가되었어요! (트리가 가득 차서 자동 배치는 생략됨)`;
+
+      showModal(
+        isNew ? "NEW! 리미티드 장식 획득!" : "스페셜 장식 당첨!",
+        `${picked.desc}
+${extraMsg}`,
+        picked.e,
+        "LIMITED EDITION"
+      );
+    }, 550);
+  }
+
+  function addDecoration(item, isLimited = false, customPos = null) {
+    if (state.decorations.length >= MAX_DECORATIONS) {
+      toast(`장식은 최대 ${MAX_DECORATIONS}개까지 달 수 있어요! 기존 장식을 클릭해 정리해보세요.`);
+      return false;
+    }
+
+    let posX, posY;
+    if (customPos) {
+      posX = customPos.x;
+      posY = customPos.y;
+    } else {
+      const idx = state.decorations.length % positions.length;
+      const basePos = positions[idx];
+      const jitterX = state.decorations.length >= positions.length ? (Math.random() * 6 - 3) : 0;
+      const jitterY = state.decorations.length >= positions.length ? (Math.random() * 4 - 2) : 0;
+      posX = +(basePos[0] + jitterX).toFixed(1);
+      posY = +(basePos[1] + jitterY).toFixed(1);
+    }
+
+    state.decorations.push({
+      e: item.e,
+      x: posX,
+      y: posY,
+      ltd: isLimited
+    });
+
+    renderTree();
+    save();
+    triggerMerryBanner();
+    return true;
+  }
+
+  function renderTree() {
+    document.querySelectorAll(".tree-layer").forEach(x => x.style.background = state.tree);
+    $("tree").style.setProperty("--tree", state.tree);
+    $("tree").style.setProperty("--light", state.light);
+    $("topStar").style.color = state.star;
+    $("topStar").style.textShadow = `0 0 12px ${state.star}`;
+
+    const lightsContainer = $("lights");
+    lightsContainer.innerHTML = "";
+    const lightCoords = [
+      [36, 28], [62, 36], [46, 47], [26, 56], [70, 59],
+      [40, 70], [58, 79], [77, 48], [50, 33], [31, 77], [65, 71]
+    ];
+    lightCoords.forEach((p, i) => {
+      const d = document.createElement("i");
+      d.className = "light";
+      d.style.left = p[0] + "%";
+      d.style.top = p[1] + "%";
+      d.style.background = state.light;
+      d.style.boxShadow = `0 0 10px 3px ${state.light}`;
+      d.style.animationDelay = `${(i % 4) * 0.35}s`;
+      lightsContainer.appendChild(d);
+    });
+
+    const ornamentsContainer = $("ornaments");
+    ornamentsContainer.innerHTML = "";
+    state.decorations.forEach((d, index) => {
+      const el = document.createElement("span");
+      el.className = "ornament" + (d.ltd ? " limited-glow" : "");
+      el.textContent = d.e;
+      el.style.left = d.x + "%";
+      el.style.top = d.y + "%";
+      el.title = "클릭하면 이 장식을 뗄 수 있어요";
+      el.addEventListener("click", e => {
+        e.stopPropagation();
+        state.decorations.splice(index, 1);
+        renderTree();
+        save();
+        toast("장식을 떼어냈어요");
+      });
+      ornamentsContainer.appendChild(el);
+    });
+
+    $("decoCount").textContent = `장식 ${state.decorations.length} / ${MAX_DECORATIONS}개`;
+    $("treeColor").value = state.tree;
+    $("lightColor").value = state.light;
+    $("starColor").value = state.star;
+
+    const presetSelect = $("treePreset");
+    const matchedOption = Array.from(presetSelect.options).find(
+      opt => opt.value.toLowerCase() === state.tree.toLowerCase()
+    );
+    presetSelect.value = matchedOption ? matchedOption.value : "custom";
+  }
+
+  function renderMessages() {
+    const box = $("messages");
+    box.innerHTML = "";
+    if (!state.messages.length) {
+      box.innerHTML = '<div class="empty">아직 도착한 편지가 없어요. 첫 번째 편지를 남겨보세요!</div>';
+      return;
+    }
+    state.messages.slice(-25).reverse().forEach(m => {
+      const el = document.createElement("div");
+      el.className = "msg";
+      const b = document.createElement("b");
+      b.textContent = `🩵 ${m.name || "익명의 산타"} · 2026`;
+      const span = document.createElement("span");
+      span.textContent = m.text;
+      el.append(b, span);
+      box.appendChild(el);
+    });
+  }
+
+  function save() {
+    try {
+      localStorage.setItem("yezzhongPixelXmas2026", JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function hydrateState(raw) {
+    const base = defaultState();
+    if (!raw || typeof raw !== "object") return base;
+
+    base.tree = sanitizeHex(raw.tree, base.tree);
+    base.light = sanitizeHex(raw.light, base.light);
+    base.star = sanitizeHex(raw.star, base.star);
+
+    if (Array.isArray(raw.decorations)) {
+      base.decorations = raw.decorations
+        .filter(d => d && typeof d.e === "string" && typeof d.x === "number" && typeof d.y === "number")
+        .slice(0, MAX_DECORATIONS)
+        .map(d => ({
+          e: d.e.slice(0, 4),
+          x: Math.min(95, Math.max(5, d.x)),
+          y: Math.min(95, Math.max(5, d.y)),
+          ltd: Boolean(d.ltd)
+        }));
+    }
+
+    if (Array.isArray(raw.unlockedLimited)) {
+      const validIds = new Set(limitedPool.map(item => item.id));
+      const filtered = raw.unlockedLimited.filter(id => validIds.has(id));
+      if (filtered.length > 0) base.unlockedLimited = Array.from(new Set(filtered));
+    }
+
+    if (Array.isArray(raw.messages)) {
+      base.messages = raw.messages
+        .filter(m => m && typeof m.text === "string" && m.text.trim().length > 0)
+        .slice(-25)
+        .map(m => ({
+          name: typeof m.name === "string" ? m.name.slice(0, 16) : "",
+          text: m.text.slice(0, 180)
+        }));
+    }
+
+    return base;
+  }
+
+  function load() {
+    try {
+      const saved = localStorage.getItem("yezzhongPixelXmas2026");
+      if (saved) state = hydrateState(JSON.parse(saved));
+    } catch (e) {}
+
+    if (location.hash.length > 1) {
+      try {
+        const incoming = decodeState(location.hash.slice(1));
+        state = hydrateState(incoming);
+        toast("공유받은 we love yezzhong 트리를 불러왔어요! 🎄");
+      } catch (e) {
+        toast("공유 링크 데이터가 일부 손상되어 기본 트리로 시작합니다.");
+      }
+    }
+  }
+
+  function toast(t) {
+    const el = $("toast");
+    el.textContent = t;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2500);
+  }
+
+  function showModal(title, text, icon = "🌟", badge = "we love yezzhong") {
+    $("modalBadge").textContent = badge;
+    $("modalIcon").textContent = icon;
+    $("modalTitle").textContent = title;
+    $("modalText").innerHTML = "";
+    text.split("\n").forEach((line, i) => {
+      if (i > 0) $("modalText").appendChild(document.createElement("br"));
+      $("modalText").appendChild(document.createTextNode(line));
+    });
+    $("modal").classList.add("show");
+  }
+
+  function shareLink() {
+    const sharePayload = {
+      ...state,
+      messages: state.messages.slice(-15)
+    };
+    const encoded = encodeState(sharePayload);
+    const url = location.href.split("#")[0] + "#" + encoded;
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => toast("공유 링크가 복사되었어요! 친구에게 보내보세요 🩵"))
+        .catch(() => prompt("아래 링크를 복사해 공유하세요", url));
+    } else {
+      prompt("아래 링크를 복사해 공유하세요", url);
+    }
+  }
+
+  // 트리 위 원하는 위치 직접 클릭 시 선택된 장식 배치
+  $("tree").addEventListener("click", e => {
+    if (e.target.classList.contains("ornament")) return;
+    const rect = $("tree").getBoundingClientRect();
+    const xPct = +(((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+    const yPct = +(((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+    if (yPct < 10 || yPct > 86 || xPct < 8 || xPct > 92) return;
+    addDecoration(selectedItem, selectedItem.ltd, { x: xPct, y: yPct });
+  });
+
+  // '+ 트리에 달기' 빠른 추가 버튼
+  $("quickAddBtn").addEventListener("click", () => {
+    addDecoration(selectedItem, selectedItem.ltd);
+  });
+
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("button[data-cat]");
+    if (!b) return;
+    activeCategory = b.dataset.cat;
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === b));
+    renderItems();
+  });
+
+  $("undoBtn").addEventListener("click", () => {
+    if (!state.decorations.length) {
+      toast("되돌릴 장식이 없어요!");
+      return;
+    }
+    state.decorations.pop();
+    renderTree();
+    save();
+    toast("마지막 장식을 되돌렸어요 ↩");
+  });
+
+  $("groundGifts").addEventListener("click", e => {
+    const box = e.target.closest(".gift-box");
+    if (!box) return;
+    const idx = Number(box.dataset.gift) % giftSurprises.length;
+    const surprise = giftSurprises[idx];
+
+    box.classList.add("opened");
+    box.textContent = "🎊";
+    setTimeout(() => {
+      box.textContent = idx === 0 ? "🎁" : idx === 1 ? "🎀" : "📦";
+      box.classList.remove("opened");
+    }, 2200);
+
+    showModal(surprise.title, surprise.text, surprise.icon, "SURPRISE GIFT");
+  });
+
+  $("treeColor").addEventListener("input", e => { state.tree = e.target.value; renderTree(); save(); });
+  $("lightColor").addEventListener("input", e => { state.light = e.target.value; renderTree(); save(); });
+  $("starColor").addEventListener("input", e => { state.star = e.target.value; renderTree(); save(); });
+  $("treePreset").addEventListener("change", e => {
+    if (e.target.value === "custom") return;
+    state.tree = e.target.value;
+    renderTree();
+    save();
+  });
+
+  $("sendMessage").addEventListener("click", () => {
+    const text = $("message").value.trim();
+    if (!text) {
+      toast("전하고 싶은 따뜻한 말을 먼저 적어주세요!");
+      return;
+    }
+    state.messages.push({
+      name: $("nickname").value.trim().slice(0, 16),
+      text: text.slice(0, 180)
+    });
+    $("message").value = "";
+    renderMessages();
+    save();
+    showModal(
+      "MERRY CHRISTMAS!",
+      "소중한 편지가 트리에 걸렸어요.\nwe love yezzhong과 함께 따뜻한 연말 보내세요!",
+      "💌",
+      "LETTER SENT"
+    );
+  });
+
+  $("finish").addEventListener("click", () => {
+    document.body.insertAdjacentHTML("beforeend", '<div class="flash"></div>');
+    triggerMerryBanner();
+    showModal(
+      "MERRY CHRISTMAS!",
+      "반짝반짝! 당신만의 파스텔 픽셀 트리가 완성됐어요.\n친구, 연인, 가족에게 링크를 공유해 마음을 전해보세요!",
+      "🎄",
+      "we love yezzhong · 2026"
+    );
+    setTimeout(() => document.querySelector(".flash")?.remove(), 900);
+  });
+
+  $("closeModal").addEventListener("click", () => $("modal").classList.remove("show"));
+  $("modal").addEventListener("click", e => {
+    if (e.target === $("modal")) $("modal").classList.remove("show");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && $("modal").classList.contains("show")) {
+      $("modal").classList.remove("show");
+    }
+  });
+
+  $("share").addEventListener("click", shareLink);
+
+  $("reset").addEventListener("click", () => {
+    if (!confirm("꾸민 트리와 편지를 모두 초기화할까요?")) return;
+    state = defaultState();
+    selectOrnament(baseCatalog[0], false);
+    renderTree();
+    renderItems();
+    renderMessages();
+    save();
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+    toast("새로운 파스텔 트리를 시작해요! ❄");
+  });
+
+  $("export").addEventListener("click", () => {
+    const data = { brand: "we love yezzhong", ...state, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "we-love-yezzhong-christmas-2026.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("트리 데이터를 저장했어요! 💾");
+  });
+
+  // Pixel Snowfall Canvas
+  const canvas = $("snow");
+  const ctx = canvas.getContext("2d");
+  let flakes = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(110, Math.floor(innerWidth / 8));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 3 + 2,
+      s: Math.random() * 0.9 + 0.4,
+      w: Math.random() * 0.9 - 0.45
+    }));
+  }
+
+  function snow() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    flakes.forEach(f => {
+      const size = Math.round(f.r);
+      ctx.fillRect(Math.round(f.x), Math.round(f.y), size, size);
+      f.y += f.s;
+      f.x += f.w;
+      if (f.y > innerHeight + 6) {
+        f.y = -6;
+        f.x = Math.random() * innerWidth;
+      }
+      if (f.x < 0) f.x = innerWidth;
+      if (f.x > innerWidth) f.x = 0;
+    });
+    requestAnimationFrame(snow);
+  }
+
+  addEventListener("resize", resize);
+  resize();
+  snow();
+
+  // Init
+  load();
+  renderItems();
+  renderTree();
+  renderMessages();
+})();
+</script>
+</body>
+</html>
